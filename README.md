@@ -1,195 +1,95 @@
-# Freeware Document Management System
-OpenKM Community Edition is an [Freeware Document Management System](https://www.openkm.com/en/open-source-document-management-system.html). If you are looking for a free cost then "Community" is your best option. OpenKM [document management system (DMS)](https://www.openkm.com/en/document-management.html) allows businesses to control the production, storage, management and distribution of electronic documents, yielding greater effectiveness and the ability to reuse information and to control the flow of the documents.
+***
 
-OpenKM integrates all essential documents management, collaboration and an advanced search functionality into one easy to use solution. The system also includes administration tools to define the roles of various users, access control, user quota, level of document security, detailed logs of activity and automations setup.
+```markdown
+# Enterprise Document Management System (OpenKM + MySQL)
 
-OpenKM builds a highly valuable repository of corporate information assets to facilitate [knowledge](https://www.openkm.com/en/knowledge-management-system.html) creation and improve business decision making, boosting workgroups and enterprise productivity through shared practices, greater, better customer relations, faster sales cycles, improved product time-to-market, and better-informed decision making.
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Tomcat](https://img.shields.io/badge/Apache_Tomcat-F8DC75?style=for-the-badge&logo=apachetomcat&logoColor=black)
+![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
+![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=Hibernate&logoColor=white)
 
-With OpenKM Freeware Community Edition you can:
-* Collect information from any digital source.
-* Collaborate with colleagues on documents and projects.
-* Empower organizations to capitalize on accumulated knowledge by locating documents, experts, and information sources.
-* Embedded workflow engine to take control of your business case.
-* Automate tasks.
+A robust, enterprise-grade Document Management System (DMS) built on the OpenKM core, utilizing Apache Tomcat as the servlet container and a strictly relational MySQL 8.0 database for metadata and version control tracking. 
 
-## License Change Starting from Version 7.0
+Designed to serve as a secure, centralized document vault, this architecture is fully prepped to be integrated with external microservices, such as Python/FastAPI RAG analysis pipelines or .NET-based OCR verification systems.
 
-Starting with version 7.0, OpenKM Community Edition changes its licensing model. This version will no longer include source code and will be distributed in binary format only, free of charge.
+## 🚀 Features
+* **True Relational Backend:** Migrated from the default H2 database to a highly scalable MySQL 8.0 instance.
+* **Strict Version Control:** Full document lifecycle tracking (Check-in/Check-out, diffing, and rollback).
+* **Hibernate ORM Mapping:** Automated DDL generation and dialect matching.
+* **Role-Based Access Control (RBAC):** Configured via Spring Security.
 
-### Why this change?
+---
 
-OpenKM has been an active project for over 15 years, with a dedicated team focused on development, maintenance, and support. During this time, we have witnessed a recurring and growing problem: third parties taking the source code of the Community Edition, redistributing it as their own product, or using it as the foundation for commercial services without any contribution to the project or respect for the work of those who make it possible.
+## 🛠️ Prerequisites
+Before cloning this repository, ensure your environment has the following installed:
+1.  **Java JDK 1.8 or 11** (Required for OpenKM compatibility).
+2.  **Apache Tomcat 9.0.x** (Do not commit your Tomcat folder to version control!).
+3.  **MySQL Server 8.0+** & MySQL Workbench.
+4.  **MySQL Connector/J** (`mysql-connector-java-8.0.x.jar`).
 
-This kind of use is not only ethically questionable, but it also threatens the long-term viability of the project. A software project of this scale requires real resources: time, infrastructure, specialized knowledge, and dedicated people. Without a sustainable model, there is no project.
+---
 
-### What changes exactly?
+## ⚙️ Installation & Setup Guide
 
-Starting with version 7.0, OpenKM CE will be distributed as a free binary without access to the source code. The application will remain freely downloadable and usable at no cost for individuals, companies, and organizations using it to manage their own documentation.
-
-### What does NOT change?
-
-Versions prior to 7.0 retain their original license and their source code will remain available in this repository. Nothing changes for those already working with those versions.
-
-### A note to our community
-
-We are aware that this change may spark debate, and we understand that. The open source philosophy holds enormous value, and we ourselves are both beneficiaries and advocates of that ecosystem. However, open source does not mean an absence of boundaries when it comes to those who act in bad faith.
-
-We are taking this step to protect the project and ensure that OpenKM continues to evolve, improve, and remain available to everyone for many years to come. If you value OpenKM and want to support its development, please consider the Professional Edition, which offers advanced features and official support.
-
-Thank you for being part of this journey.
-
-*The OpenKM Team*
-
-## Installing binaries
-You can install OpenKM binaries from [SourceForge](https://sourceforge.net/projects/openkm/):
-* **OKMInstaller.jar**: The OpenKM installer assistant. Usage information at [using the installer](https://docs.openkm.com/kcenter/view/okm-7.0/using-the-installer.html).
-* **OpenKM-${Version}.zip**: Which just contains the OpenKM.war application without Tomcat and configuration
-  files needed to get it running.
-
-## Installation wizard videos
-### Linux
-This video shows step by step the installation process of OpenKM Community version in Linux.
-
-[![Community version installation in Linux](https://img.youtube.com/vi/WJrkD2BdAJo/0.jpg)](https://www.youtube.com/watch?v=WJrkD2BdAJo "Community version installation in Linux")
-
-[Spanish version](https://www.youtube.com/watch?v=2_CMEpHkwqA)
-
-### Windows
-This video shows step by step the installation process of OpenKM Community version in Windows.
-
-[![Community installation process in Windows](https://img.youtube.com/vi/7C40UMajJ0k/0.jpg)](https://www.youtube.com/watch?v=7C40UMajJ0k "Community installation process in Windows")
-
-[Spanish version](https://www.youtube.com/watch?v=6F7Hany7BMc)
-
-## Docker
-[OpenKM official release of docker](https://hub.docker.com/r/openkm/openkm-ce)
-
-## Building from Source
-```sh
-$ git clone [git-repo-url] openkm-community
-$ cd openkm-community
-$ mvn clean package
+### Step 1: Database Initialization
+Open MySQL Workbench and create the empty database vault:
+```sql
+CREATE DATABASE okmdb DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_bin;
 ```
 
-## Documentation
-* [OpenKM Knowledge Center](https://docs.openkm.com/kcenter/view/okm-7.0/)
-* [Hardware and software requirements](https://docs.openkm.com/kcenter/view/okm-7.0/hardware-and-software-requirements.html)
-* [Installation](https://docs.openkm.com/kcenter/view/okm-7.0/installation.html)
-* [Using the installer](https://docs.openkm.com/kcenter/view/okm-7.0/using-the-installer.html)
-* [Troubleshooting](https://docs.openkm.com/kcenter/view/okm-7.0/troubleshooting.html)
-* [Administration guide](https://docs.openkm.com/kcenter/view/okm-7.0/administration-guide.html)
-* [User guide](https://docs.openkm.com/kcenter/view/okm-7.0/user-guide.html)
-* [Migration guide](https://docs.openkm.com/kcenter/view/okm-7.0/migration-guide.html)
-* [Development guide](https://docs.openkm.com/kcenter/view/okm-7.0/development.html)
+### Step 2: Tomcat Configuration
+1. Clone this repository to your local machine.
+2. Download the MySQL JDBC Driver `.jar` file and place it inside your Tomcat `lib` folder: `C:\apache-tomcat-9.0.x\lib\`
+3. Open Tomcat's `conf/context.xml` and inject the database connection pool right before the final `</Context>` tag:
 
-## Reporting issues
-OpenKM Freeware Community Edition is supported by developers and technical enthusiasts via [the forum](http://forum.openkm.com) of the user community. If you want to raise an issue, please follow the below recommendations:
-* Before you post a question, please search the question to see if someone has already reported it / asked for it.
-* If the question does not already exist, create a new post.
-* Please provide as much detailed information as possible with the issue report. We need to know the version of OpenKM, Operating System, browser and whatever you think might help us to understand the problem or question.
+```xml
+<Resource name="jdbc/OpenKMDS" auth="Container" type="javax.sql.DataSource"
+          maxTotal="100" maxIdle="30" maxWaitMillis="10000"
+          driverClassName="com.mysql.cj.jdbc.Driver"
+          url="jdbc:mysql://localhost:3306/okmdb?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true"
+          username="root" password="YOUR_MYSQL_PASSWORD"
+          validationQuery="select 1" />
+```
 
-## License
-[OpenKM Document Management System Community Edition](https://www.openkm.com/en/open-source-document-management-system.html) is distributed free of charge in binary format.
-Starting with version 7.0, the source code is no longer publicly available. Previous versions (up to 6.x) remain available under the [GNU General Public Licence version 2](https://www.gnu.org/licenses/gpl-2.0.html), and their source code will continue to be accessible in this repository.
+### Step 3: The "First Boot" (Table Generation)
+We need to force the Hibernate ORM to build the tables from scratch. 
+1. Open the configuration file (usually `OpenKM.cfg` in the Tomcat root).
+2. Set the DDL property to create:
+   ```properties
+   hibernate.dialect=org.hibernate.dialect.MySQL5InnoDBDialect
+   hibernate.hbm2ddl=create
+   ```
+3. Start the Tomcat server (`.\catalina.bat run`). Wait ~3 minutes for the tables to generate. **Do not log in yet.**
 
-## Screenshots
+### Step 4: Inject the Master Admin
+Because we built the tables from scratch, the system lacks the default administrator. Execute this SQL script in MySQL Workbench to forge the master key (Password is `admin` in MD5):
 
-### File Upload
-![File Upload](screenshots/01-file-upload.jpg)
+```sql
+USE okmdb;
+INSERT IGNORE INTO OKM_ROLE (rol_id, rol_active) VALUES ('ROLE_ADMIN', 'T'), ('ROLE_USER', 'T');
+INSERT IGNORE INTO OKM_USER (usr_id, usr_name, usr_password, usr_email, usr_active) 
+VALUES ('okmAdmin', 'Administrator', '21232f297a57a5a743894a0e4a801fc3', 'admin@local.com', 'T');
+INSERT IGNORE INTO OKM_USER_ROLE (ur_user, ur_role) VALUES ('okmAdmin', 'ROLE_ADMIN'), ('okmAdmin', 'ROLE_USER');
+```
 
-Document browser with drag & drop file upload support. The left panel lists the documents in the current folder while the right panel displays the selected document's properties, including name, UUID, version, size, author, and a thumbnail preview.
+### Step 5: Lock Down the Database ⚠️
+**CRITICAL:** Shut down Tomcat. Open `OpenKM.cfg` again and change the Hibernate setting so it doesn't wipe your database on the next reboot:
+```properties
+hibernate.hbm2ddl=none
+```
 
-### Mobile Support (Android & iPhone)
-![Mobile Support](screenshots/02-support-for-android-and-iphone.jpg)
+### Step 6: Launch
+Restart Tomcat. Navigate to `http://localhost:8080/OpenKM` and log in:
+* **User:** `okmAdmin`
+* **Password:** `admin`
 
-Native mobile experience on Android and iPhone. Shows the file browser, the navigation menu (Dashboard, Browser, Search, Tasks, Settings), and the document details panel — all optimised for small screens.
+---
 
-### Templates
-![Templates](screenshots/03-templates.jpg)
+## 🧪 Validating the Architecture
+To ensure the backend is properly wired:
+1. Upload a simple text file (`v1.0`).
+2. Update the file locally and drag-and-drop it into the OpenKM dashboard over the existing file.
+3. Check the **History** tab in the properties panel. You should see `v1.1` successfully tracked by the MySQL database.
+```
 
-Template management section of the browser. Users can create new documents or folder structures from predefined templates stored under `okm:templates`, streamlining the creation of standardised content.
-
-### Document Previewer
-![Document Previewer](screenshots/04-previewer.jpg)
-
-Inline document previewer rendering a PDF directly inside the browser without leaving the application. Supports multiple file formats so users can review content without downloading.
-
-### Email Archiving
-![Email Archiving](screenshots/05-archive-emails.jpg)
-
-Email archiving feature showing the dashboard widget "Electronic mails" alongside the email browser. Emails are stored and browsable like any other document, with full header and body preview.
-
-### Granular Access Control List
-![Access Control List](screenshots/06-granular-access-control-list.jpg)
-
-Per-node security configuration through the Security tab. Administrators can assign Read, Write, Delete, and Security permissions individually to specific users and roles using toggle switches.
-
-### User Profiles
-![Profiles](screenshots/07-profiles.jpg)
-
-Administration panel for editing user profiles. Configurable options include pagination settings, visible components, menu items, notifications, shortcuts, and wizard behaviour — enabling fine-grained UI customisation per role.
-
-### Search Engine
-![Search Engine](screenshots/08-search-engine.jpg)
-
-Powerful search interface with Basic, Advanced, and Metadata modes. Supports filtering by notes, title, description, keywords, category, and folder. Results are displayed instantly with direct path links and can be exported to CSV.
-
-### Forum
-![Forum](screenshots/09-forum.jpg)
-
-Threaded discussion forum attached directly to a document. Users can add posts and follow conversations contextualised to the document they are reviewing, keeping collaboration in one place.
-
-### Forum Editor
-![Forum Editor](screenshots/10-forum-editor.jpg)
-
-Rich text editor (powered by TinyMCE) for composing forum posts. Provides full formatting capabilities including bold, italic, lists, images, and tables for well-structured replies.
-
-### Version Control
-![Version Control](screenshots/11-version-control.jpg)
-
-Document version history shown in the History tab. Lists all versions with author, creation date, and file size, with options to restore a previous version, compare differences, or download a specific revision.
-
-### Subscriptions
-![Subscriptions](screenshots/12-subscription.jpg)
-
-Subscription management via the context menu. Users can subscribe to any document or folder to receive automatic notifications whenever the content is modified.
-
-### Keywords
-![Keywords](screenshots/13-keywords.jpg)
-
-Keyword tagging shown in the document properties panel. Tags are displayed as chips and can be used as search criteria, making document classification and retrieval faster and more accurate.
-
-### Notifications
-![Notifications](screenshots/14-notifications.jpg)
-
-Document notification dialog allowing users to send the document as an email attachment with a custom message to selected users or roles directly from the browser.
-
-### Notes
-![Notes](screenshots/15-notes.jpg)
-
-Rich text note editor (powered by TinyMCE) attached to any document or folder. Allows users to write formatted annotations, observations, or instructions alongside the document content.
-
-### Lock and Unlock
-![Lock and Unlock](screenshots/16-lock-and-unlock.jpg)
-
-Document locking mechanism shown via the context menu. When a document is locked for editing, other users see the locked status and cannot modify it until it is explicitly unlocked or checked in.
-
-### Personal Documents
-![Personal Documents](screenshots/17-personal-documents.jpg)
-
-Personal document space (`okm:personal`) providing each user with a private folder isolated from the shared repository, visible only to the document owner and administrators.
-
-### Trash per User
-![Trash per User](screenshots/18-trash-per-user.jpg)
-
-Per-user trash folder where deleted documents are held before permanent removal. Each user manages their own recycle bin independently, preventing accidental data loss.
-
-### Document Relations
-![Relations](screenshots/19-Relations.jpg)
-
-Relations tab showing both bidirectional links between equivalent documents and group relations (e.g. different language versions of the same content), enabling structured cross-referencing across the repository.
-
-### Activity Log
-![Activity Log](screenshots/20-full-log-activity-details.jpg)
-
-Full activity audit log in the Administration panel. Records every user action (checkout, checkin, download, etc.) with timestamp, IP address, user, affected item path, and operation parameters for complete traceability.
+***
