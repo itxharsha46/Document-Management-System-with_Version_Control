@@ -1,25 +1,32 @@
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
 # Package Files #
+*.jar
 *.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-
-# Eclipse settings
-.project
-.settings/*
-.classpath
-.settings
-
-# IntelliJ
+# IDE specific files
 .idea/
+.vscode/
 *.iml
+*.project
+*.classpath
+*.settings/
 
-# Generated automatically
-src/main/resources/version.properties
-gwt-unitCache/
+# Maven/Gradle build folders
 target/
-war/
-
-# Other
-catalina.home_IS_UNDEFINED/
-.directory
+build/
